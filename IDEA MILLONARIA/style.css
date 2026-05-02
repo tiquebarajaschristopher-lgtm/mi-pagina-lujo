@@ -1,0 +1,91 @@
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    background:#000;
+    color:white;
+    font-family:sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+#fondo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    padding-top:60px;
+}
+
+h1{
+    font-size:50px;
+    color:gold;
+    text-shadow:0 0 20px gold,0 0 50px orange;
+}
+
+.sub{
+    margin:10px;
+    color:#aaa;
+}
+
+#dinero{
+    font-size:40px;
+    color:lime;
+    margin:20px;
+}
+
+.slider{
+    overflow:hidden;
+    width:100%;
+    margin:40px 0;
+}
+
+.slide-track{
+    display:flex;
+    width:calc(300px * 6);
+    animation:scroll 10s linear infinite;
+}
+
+.slide-track img{
+    width:260px;
+    margin:0 20px;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+.slide-track img:hover{
+    transform:scale(1.2);
+    box-shadow:0 0 30px gold;
+}
+
+@keyframes scroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+}
+
+button{
+    background:gold;
+    border:none;
+    padding:15px 40px;
+    font-size:18px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.money{
+    position:fixed;
+    top:-50px;
+    font-size:25px;
+    animation:caer linear infinite;
+}
+
+@keyframes caer{
+    to{transform:translateY(110vh);}
+}

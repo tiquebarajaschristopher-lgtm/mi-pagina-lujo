@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💸 Mi Vida de Lujo 💸</title>
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* BODY */
+body{
+    background:#000;
+    color:white;
+    font-family:sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* FONDO */
+#fondo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+
+/* CONTENIDO */
+.container{
+    position:relative;
+    z-index:2;
+    padding-top:60px;
+}
+
+/* TITULO */
+h1{
+    font-size:50px;
+    color:gold;
+    text-shadow:0 0 20px gold,0 0 50px orange;
+}
+
+/* TEXTO */
+.sub{
+    margin:10px;
+    color:#aaa;
+}
+
+/* DINERO */
+#dinero{
+    font-size:40px;
+    color:lime;
+    margin:20px;
+    text-shadow:0 0 20px lime;
+}
+
+/* SLIDER */
+.slider{
+    overflow:hidden;
+    width:100%;
+    margin:40px 0;
+}
+
+.slide-track{
+    display:flex;
+    width:calc(300px * 6);
+    animation:scroll 10s linear infinite;
+}
+
+.slide-track img{
+    width:260px;
+    margin:0 20px;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+.slide-track img:hover{
+    transform:scale(1.2);
+    box-shadow:0 0 30px gold;
+}
+
+@keyframes scroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+}
+
+/* BOTON */
+button{
+    background:gold;
+    border:none;
+    padding:15px 40px;
+    font-size:18px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* BILLETES */
+.money{
+    position:fixed;
+    top:-50px;
+    font-size:25px;
+    animation:caer linear infinite;
+}
+
+@keyframes caer{
+    to{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fondo"></canvas>
+<div class="money-container"></div>
+
+<div class="container">
+
+<h1>💸 MI VIDA DE LUJO 💸</h1>
+<p class="sub">Autos, motos y éxito 😈</p>
+
+<h2 id="dinero">$0</h2>
+
+<div class="slider">
+<div class="slide-track">
+
+<img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400">
+<img src="https://images.unsplash.com/photo-1549924231-f129b911e442?w=400">
+<img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=400">
+
+<img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400">
+<img src="https://images.unsplash.com/photo-1549924231-f129b911e442?w=400">
+<img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=400">
+
+</div>
+</div>
+
+<button onclick="activarModo()">💸 ACTIVAR MODO MILLONARIO</button>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+/* MUSICA + DINERO */
+let musica = document.getElementById("musica");
+let dinero = 0;
+
+function activarModo(){
+    musica.play();
+
+    setInterval(()=>{
+        dinero += 200;
+        document.getElementById("dinero").innerText = "$" + dinero;
+    },300);
+}
+
+/* FONDO */
+const canvas = document.getElementById("fondo");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for(let i=0;i<100;i++){
+    stars.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        size:Math.random()*2
+    });
+}
+
+document.addEventListener("mousemove",(e)=>{
+    stars.forEach(s=>{
+        s.x += (e.clientX-canvas.width/2)*0.0005;
+        s.y += (e.clientY-canvas.height/2)*0.0005;
+    });
+});
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(s=>{
+        ctx.fillStyle="white";
+        ctx.fillRect(s.x,s.y,s.size,s.size);
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+/* BILLETES */
+function crearBillete(){
+    const b=document.createElement("div");
+    b.classList.add("money");
+    b.innerText="💵";
+
+    b.style.left=Math.random()*window.innerWidth+"px";
+    b.style.animationDuration=(Math.random()*3+2)+"s";
+
+    document.body.appendChild(b);
+
+    setTimeout(()=>b.remove(),5000);
+}
+setInterval(crearBillete,300);
+
+</script>
+
+</body>
+</html>
+<link rel="stylesheet" href="style.css">
